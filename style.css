@@ -208,6 +208,137 @@ section {
     line-height: 1.8;
     color: #e5e7eb;
 }
+/* Home Animations Addition (Preserving existing fonts) */
+.home-content h1.glow-name {
+    background: linear-gradient(90deg, #ffffff 0%, #00edf6 50%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+.home-content .typed-text {
+    color: var(--main-color, #00edf6);
+    font-weight: 600;
+}
+
+.home-content .cursor {
+    display: inline-block;
+    background-color: var(--main-color, #00edf6);
+    margin-left: 2px;
+    width: 3px;
+    animation: blink 1s infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+/* ==========================================================================
+   NEW ELEGANT HOME ANIMATIONS (NO CONTINUOUS LOOPING)
+   ========================================================================== */
+
+/* 1. Subtitle Smooth Slide Down */
+.home-content .slide-down {
+    animation: slideDown 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* 2. Name Smooth Glow & Light Sweep */
+.home-content h1.glow-name {
+    background: linear-gradient(90deg, #ffffff 0%, #00edf6 50%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineName 3s ease-in-out infinite, slideRight 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* 3. Static Highlighting Title with Animated Underline Glow */
+.home-content .subtitle-static {
+    animation: slideUp 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.home-content .highlight-text {
+    color: #00edf6;
+    position: relative;
+    display: inline-block;
+    text-shadow: 0 0 12px rgba(0, 237, 246, 0.4);
+}
+
+/* Animated Neon Line under Computer Science Undergraduate */
+.home-content .highlight-text::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: #00edf6;
+    border-radius: 2px;
+    box-shadow: 0 0 10px #00edf6, 0 0 20px #00edf6;
+    animation: expandLine 1.2s ease-out 1.2s forwards;
+}
+
+/* Keyframes */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandLine {
+    to { width: 100%; }
+}
+
+@keyframes shineName {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+/* Fix for Computer Science Undergraduate display & glow line */
+.home-content .subtitle-static {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.home-content .highlight-text {
+    color: #00edf6;
+    position: relative;
+    display: inline-block;
+    text-shadow: 0 0 12px rgba(0, 237, 246, 0.4);
+}
+
+.home-content .highlight-text::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: #00edf6;
+    border-radius: 2px;
+    box-shadow: 0 0 10px #00edf6, 0 0 20px #00edf6;
+    animation: expandLine 1.2s ease-out 0.5s forwards;
+}
+
+@keyframes expandLine {
+    to { width: 100%; }
+}
 
 /* Certificates Layout (Static Grid View) */
 .certificates {
@@ -629,4 +760,296 @@ section {
     .slide-arrow { width: 4.5rem; height: 4.5rem; font-size: 1.6rem; }
     #slide-left { left: -1rem;}
     #slide-right{ right: -1rem}
+}
+
+/* ==========================================================================
+   NEW ADDITIONS: SKILLS, PROJECTS GRID & CERTIFICATES 
+   ========================================================================== */
+
+/* ==========================================================================
+   SKILLS SECTION (EXPERT & SKILLSETS - SCREENSHOT MATCH)
+   ========================================================================== */
+
+.skills {
+    background: #08121e;
+    /* Subtle starry glowing background effect */
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #00edf6, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #00edf6, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #00edf6, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 60px, #00edf6, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 350px 350px;
+    padding: 8rem 9% 6rem;
+}
+
+.skills-header {
+    text-align: left;
+    margin-bottom: 4rem;
+}
+
+.skills-header .sub-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #00edf6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.skills-header .heading-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* Skills Categories Layout */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+}
+
+.skill-category h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+/* Pills / Badges Layout */
+.skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.skill-pills .pill {
+    display: inline-block;
+    padding: 1rem 1.8rem;
+    background: rgba(13, 27, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 1.35rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+    backdrop-filter: blur(5px);
+}
+
+.skill-pills .pill:hover {
+    color: #ffffff;
+    border-color: #00edf6;
+    background: rgba(0, 237, 246, 0.08);
+    box-shadow: 0 0 15px rgba(0, 237, 246, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Responsive view for tablet & mobile */
+@media (max-width: 991px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Projects Grid Style (Exactly matching the screenshot format) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.project-card-new {
+    background: var(--card-bg);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 237, 246, 0.1);
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card-new:hover {
+    transform: translateY(-8px);
+    border-color: var(--main-color);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.project-img-box {
+    width: 100%;
+    height: 20rem;
+    overflow: hidden;
+}
+
+.project-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s ease;
+}
+
+.project-card-new:hover .project-img-box img {
+    transform: scale(1.05);
+}
+
+.project-info-box {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-info-box h3 {
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+}
+
+.project-info-box p {
+    font-size: 1.4rem;
+    color: #a0aec0;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Tech Stack Tags like the screenshot */
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+    margin-top: auto;
+}
+
+.project-tags span {
+    background: rgba(0, 237, 246, 0.1);
+    color: var(--main-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.proj-git-link {
+    font-size: 2.2rem;
+    color: #ffffff;
+    transition: 0.3s;
+    align-self: flex-start;
+}
+
+.proj-git-link:hover {
+    color: var(--main-color);
+}
+
+/* Certificates Grid Section */
+.certificates {
+    background: var(--second-bg-color);
+}
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 3rem;
+    max-width: 90rem;
+    margin: 0 auto;
+}
+.cert-card {
+    background: var(--bg-color);
+    padding: 3rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(0, 237, 246, 0.1);
+    text-align: left;
+    transition: 0.3s ease;
+}
+.cert-card:hover {
+    border-color: var(--main-color);
+    box-shadow: var(--card-shadow);
+}
+.cert-icon {
+    font-size: 3rem;
+    color: var(--main-color);
+    margin-bottom: 1.5rem;
+}
+.cert-card h3 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+.cert-card p {
+    font-size: 1.3rem;
+    color: #9ca3af;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .projects-grid, .certificates-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Full Body Canvas Background Styling */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background: #081b29; /* Base dark color */
+}
+
+/* Base Body Setup */
+body {
+    background: #081b29;
+}
+
+/* Sections වලට පරණ Colors (Transparent / Semi-transparent) විදිහට ලබා දීම */
+section {
+    position: relative;
+    z-index: 1;
+}
+
+/* Home Section */
+.home {
+    background: rgba(8, 27, 41, 0.45); /* Primary Dark with Transparency */
+}
+
+/* About Section */
+.about {
+    background: rgba(17, 46, 66, 0.7); /* Second BG Color with Transparency */
+}
+
+/* Skills Section */
+.skills {
+    background: rgba(8, 18, 30, 0.75);
+}
+
+/* Projects Section */
+.projects {
+    background: rgba(8, 27, 41, 0.5);
+}
+
+/* Certificates Section */
+.certificates {
+    background: rgba(17, 46, 66, 0.7);
+}
+
+/* Contact Section */
+.contact {
+    background: rgba(8, 17, 41, 0.75); /* Darker blackish background for Contact */
 }
